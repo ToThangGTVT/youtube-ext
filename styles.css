@@ -47,8 +47,15 @@
   transition: color 0.15s, border-color 0.15s;
 }
 
-.loop-yt svg {
+/* Icon MdRepeat (react-icons) từ file icons/repeat.svg.
+   Dùng làm mask rồi tô bằng currentColor để icon đổi màu theo trạng thái nút. */
+.loop-yt-icon {
   flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  -webkit-mask: url("chrome-extension://__MSG_@@extension_id__/icons/repeat.svg") center / contain no-repeat;
+  mask: url("chrome-extension://__MSG_@@extension_id__/icons/repeat.svg") center / contain no-repeat;
 }
 
 .loop-yt.active {

@@ -6,10 +6,6 @@
   const BUTTON_ID = 'timmer-yt-id';
   const LOOP_BUTTON_ID = 'loop-yt-id';
   const LOOP_KEY = 'yt-loop';
-  const SVG_NS = 'http://www.w3.org/2000/svg';
-  // Icon MdRepeat (Material Design) trong react-icons — viewBox 0 0 24 24
-  const REPEAT_ICON_PATH =
-    'M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z';
   // Tab bị ẩn có thể bị trình duyệt giãn setInterval tới ~1 phút.
   // Khoảng trống lớn hơn mức này (vd: máy sleep) thì không cộng vào.
   const MAX_GAP_MS = 70 * 1000;
@@ -126,16 +122,10 @@
     btn.id = LOOP_BUTTON_ID;
     btn.className = 'loop-yt';
 
-    // Dựng SVG bằng DOM API (YouTube bật Trusted Types nên không dùng innerHTML).
-    const svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('width', '18');
-    svg.setAttribute('height', '18');
-    svg.setAttribute('fill', 'currentColor');
-    const path = document.createElementNS(SVG_NS, 'path');
-    path.setAttribute('d', REPEAT_ICON_PATH);
-    svg.appendChild(path);
-    btn.appendChild(svg);
+    // Icon lấy từ file icons/repeat.svg qua CSS (xem .loop-yt-icon trong styles.css)
+    const icon = document.createElement('span');
+    icon.className = 'loop-yt-icon';
+    btn.appendChild(icon);
 
     btn.addEventListener('click', (e) => {
       e.preventDefault();
