@@ -1,5 +1,7 @@
 .timmer-yt {
   cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
   width: auto;
   height: 30px;
   margin-left: 20px;
@@ -13,14 +15,25 @@
   font-variant-numeric: tabular-nums;
 }
 
-.timmer-yt:hover {
-  color: var(--yt-spec-text-primary, #fff);
+.timmer-yt,
+.loop-yt {
+  /* Nổi lên trên vùng #center (ô tìm kiếm) để không bị che mất click */
+  position: relative;
+  z-index: 2100;
 }
 
 .loop-yt {
   cursor: pointer;
+  box-sizing: border-box;
+  /* Khóa cứng kích thước để luôn là hình tròn, không bị container flex của YouTube bóp méo */
+  flex: 0 0 30px;
   width: 30px;
+  min-width: 30px;
+  max-width: 30px;
   height: 30px;
+  min-height: 30px;
+  max-height: 30px;
+  aspect-ratio: 1 / 1;
   margin-left: 8px;
   margin-top: 15px;
   padding: 0;
@@ -34,8 +47,8 @@
   transition: color 0.15s, border-color 0.15s;
 }
 
-.loop-yt:hover {
-  color: var(--yt-spec-text-primary, #fff);
+.loop-yt svg {
+  flex-shrink: 0;
 }
 
 .loop-yt.active {

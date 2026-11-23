@@ -1,10 +1,11 @@
-// YouTube Timer — đếm thời gian mở YouTube trong ngày + nút Picture-in-Picture + nút lặp video
+// TubeTick — đếm thời gian mở YouTube trong ngày + nút Picture-in-Picture + nút lặp video
 (() => {
   'use strict';
 
   const STORAGE_KEY = 'yt-timer';
   const BUTTON_ID = 'timmer-yt-id';
   const LOOP_BUTTON_ID = 'loop-yt-id';
+  const LOOP_KEY = 'yt-loop';
   const SVG_NS = 'http://www.w3.org/2000/svg';
   // Icon MdRepeat (Material Design) trong react-icons — viewBox 0 0 24 24
   const REPEAT_ICON_PATH =
@@ -61,8 +62,12 @@
     render(data.seconds);
   }
 
+  // Ưu tiên player chính (trang xem video / Shorts). Không lấy bừa <video> đầu tiên
+  // vì YouTube còn có video preview khi hover thumbnail (cũng mang class html5-main-video).
   const getVideo = () =>
-    document.querySelector('video.html5-main-video') ||
+    document.querySelector('#movie_player video') ||
+    document.querySelector('#shorts-player video') ||
+    document.querySelector('ytd-player video') ||
     document.querySelector('video');
 
   function togglePiP() {
@@ -73,7 +78,7 @@
     const video = getVideo();
     if (!video) return;
     video.requestPictureInPicture().catch((err) => {
-      console.warn('[YouTube Timer] Không bật được PiP:', err);
+      console.warn('[TubeTick] Không bật được PiP:', err);
     });
   }
 
@@ -91,19 +96,26 @@
     return btn;
   }
 
+  // Trạng thái lặp lưu toàn cục trong localStorage: mở video mới, reload trang
+  // hay mở tab YouTube khác đều giữ nguyên bật/tắt.
+  const isLoopOn = () => localStorage.getItem(LOOP_KEY) === '1';
+
   function toggleLoop() {
-    const video = getVideo();
-    if (!video) return;
-    video.loop = !video.loop;
-    syncLoopButton();
+    localStorage.setItem(LOOP_KEY, isLoopOn() ? '0' : '1');
+    applyLoop();
   }
 
-  // Nút luôn phản ánh trạng thái thật của video (kể cả khi bật Loop từ menu chuột phải của YouTube).
-  function syncLoopButton() {
+  // Ép video hiện tại theo trạng thái đã lưu (YouTube có thể reset loop khi chuyển video).
+  function applyLoop() {
+    const on = isLoopOn();
+    const video = getVideo();
+    if (video && video.loop !== on) video.loop = on;
+    syncLoopButton(on);
+  }
+
+  function syncLoopButton(on) {
     const btn = document.getElementById(LOOP_BUTTON_ID);
     if (!btn) return;
-    const video = getVideo();
-    const on = !!(video && video.loop);
     btn.classList.toggle('active', on);
     btn.setAttribute('aria-pressed', String(on));
     btn.title = on ? 'Đang lặp video — bấm để tắt' : 'Lặp lại video';
@@ -147,7 +159,7 @@
     ensureButtons();
     const btn = document.getElementById(BUTTON_ID);
     if (btn) btn.textContent = format(seconds);
-    syncLoopButton();
+    applyLoop();
   }
 
   // Khởi tạo: bỏ qua khoảng thời gian từ lần đóng tab trước tới giờ.
@@ -156,6 +168,10 @@
     init.lastTick = Date.now();
     save(init);
   }
+
+  // Video mới vừa load (chuyển video trong SPA) → áp trạng thái lặp ngay, không chờ tick.
+  // Sự kiện media không bubble nên phải bắt ở capture phase.
+  document.addEventListener('loadedmetadata', applyLoop, true);
 
   ensureButtons();
   tick();

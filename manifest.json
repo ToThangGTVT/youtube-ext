@@ -1,8 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "YouTube Timer",
-  "version": "1.0.0",
-  "description": "Đếm thời gian xem YouTube trong ngày, bấm vào đồng hồ để bật Picture-in-Picture.",
+  "name": "TubeTick",
+  "short_name": "TubeTick",
+  "version": "1.1.0",
+  "description": "Đếm thời gian xem YouTube trong ngày, bật Picture-in-Picture và lặp video chỉ với 1 cú bấm.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*"],

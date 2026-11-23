@@ -1,9 +1,12 @@
-# YouTube Timer
+<p><img src="icons/icon128.png" width="96" alt="TubeTick logo"></p>
 
-Extension Chrome/Edge (Manifest V3):
+# TubeTick
+
+Extension Chrome/Edge (Manifest V3) giúp bạn kiểm soát thời gian xem YouTube:
 
 - Hiện đồng hồ đếm tổng thời gian mở YouTube trong ngày, đặt cạnh logo. Sang ngày mới thì tự reset.
 - Bấm vào đồng hồ để bật hoặc tắt Picture-in-Picture cho video đang phát.
+- Nút lặp bên cạnh: bấm để lặp lại video, bấm lần nữa để tắt.
 
 ## Cài đặt
 

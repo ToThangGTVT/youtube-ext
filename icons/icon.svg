@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF5A4E"/>
+      <stop offset="1" stop-color="#D3123A"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <!-- vòng đồng hồ / vòng lặp -->
+  <path d="M82 32.82 A36 36 0 1 1 46 32.82" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M58.5 25.6 L40 22 L50 45 Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+  <!-- nút play -->
+  <path d="M55 49 L55 79 L80 64 Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+</svg>
