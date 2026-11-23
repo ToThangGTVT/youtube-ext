@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Timer",
+  "version": "1.0.0",
+  "description": "Đếm thời gian xem YouTube trong ngày, bấm vào đồng hồ để bật Picture-in-Picture.",
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
