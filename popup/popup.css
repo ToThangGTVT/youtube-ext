@@ -1,0 +1,10 @@
+:root { color-scheme: light dark; }
+body { width: 280px; margin: 0; padding: 14px; font: 13px system-ui, sans-serif; }
+label { display: block; margin-bottom: 12px; }
+label > span { display: flex; justify-content: space-between; }
+.toggle { display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+select, input[type="range"], button { width: 100%; margin: 4px 0 0; box-sizing: border-box; }
+select, button { padding: 6px; }
+input { accent-color: #e00; }
+#enabled { width: 18px; height: 18px; }
+#warning { margin: 0 0 12px; color: #d33; }

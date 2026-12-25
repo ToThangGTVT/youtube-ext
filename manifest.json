@@ -2,13 +2,25 @@
   "manifest_version": 3,
   "name": "TubeTick",
   "short_name": "TubeTick",
-  "version": "1.1.0",
-  "description": "Đếm thời gian xem YouTube trong ngày, bật Picture-in-Picture và lặp video chỉ với 1 cú bấm.",
+  "version": "1.2.0",
+  "description": "Đếm thời gian xem YouTube, Picture-in-Picture, lặp video và đọc to phụ đề (tự động dịch) theo thời gian của video.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
+  },
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "TubeTick – cài đặt đọc phụ đề",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
   },
   "content_scripts": [
     {
@@ -16,10 +28,23 @@
         "https://www.youtube.com/*"
       ],
       "js": [
-        "content.js"
+        "src/inject.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js",
+        "src/lib.js",
+        "src/subtitles.js"
       ],
       "css": [
-        "styles.css"
+        "styles.css",
+        "src/subtitles.css"
       ],
       "run_at": "document_idle"
     }
@@ -27,7 +52,9 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "icons/repeat.svg"
+        "icons/repeat.svg",
+        "icons/player.svg",
+        "icons/preview.svg"
       ],
       "matches": [
         "https://www.youtube.com/*"

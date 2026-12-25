@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>TubeTick</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <label class="toggle"><strong>Đọc phụ đề</strong><input type="checkbox" id="enabled"></label>
+  <label>Ngôn ngữ đọc
+    <select id="lang">
+      <option value="vi">Tiếng Việt</option>
+      <option value="original">Ngôn ngữ gốc (không dịch)</option>
+      <option value="en">English</option>
+      <option value="ko">한국어</option>
+      <option value="ja">日本語</option>
+      <option value="zh-Hans">中文（简体）</option>
+      <option value="fr">Français</option>
+      <option value="de">Deutsch</option>
+      <option value="es">Español</option>
+    </select>
+  </label>
+  <label>Giọng đọc <select id="voiceURI"></select></label>
+  <p id="warning" hidden>Máy chưa có giọng đọc cho ngôn ngữ này. Hãy cài thêm trong cài đặt hệ thống rồi mở lại trình duyệt.</p>
+  <label><span>Tốc độ đọc <output for="rate"></output></span>
+    <input type="range" id="rate" min="0.6" max="2" step="0.1"></label>
+  <label><span>Tốc độ tối đa khi câu dài <output for="maxRate"></output></span>
+    <input type="range" id="maxRate" min="1" max="3" step="0.1"></label>
+  <label><span>Âm lượng giọng đọc <output for="voiceVolume"></output></span>
+    <input type="range" id="voiceVolume" min="0" max="1" step="0.05"></label>
+  <label><span>Âm lượng video khi đang đọc <output for="videoVolume"></output></span>
+    <input type="range" id="videoVolume" min="0" max="1" step="0.05"></label>
+  <button id="test" type="button">Nghe thử</button>
+  <script src="../src/lib.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
