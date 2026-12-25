@@ -25,3 +25,9 @@ Trên macOS nên tải giọng **Linh (Enhanced)** trong System Settings → Acc
 ```
 node --test test/lib.test.js
 ```
+
+## Bản quyền
+
+Copyright (C) 2026 ThangTQ
+
+TubeTick là phần mềm tự do, phát hành theo [GNU General Public License v3.0](LICENSE). Ai phát hành lại TubeTick hoặc bản sửa đổi từ nó phải cung cấp mã nguồn, cũng theo GPLv3, và giữ nguyên ghi chú bản quyền. Phần mềm được cung cấp nguyên trạng, không kèm bảo hành.
